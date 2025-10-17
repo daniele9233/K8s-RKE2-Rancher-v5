@@ -1,0 +1,14 @@
+---
+- name: Install RKE2 on master1
+  shell: curl -sfL https://get.rke2.io | INSTALL_RKE2_VERSION={{ cluster_k8s_version }} sh -
+
+- name: Enable RKE2 server service
+  systemd:
+    name: rke2-server
+    enabled: yes
+
+- name: Start RKE2 server service
+  systemd:
+    name: rke2-server
+    state: started
+
